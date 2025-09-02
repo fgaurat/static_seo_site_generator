@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}{% if site_name %} - {{ site_name }}{% endif %}{% if tagline %} | {{ tagline }}{% endif %}</title>
+    <meta name="description" content="{{ description | default(title + ' - Informations détaillées et contenu de qualité.') }}" />
+    <link rel="canonical" href="{{ canonical }}" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+    article.markdown h1 {
+      font-size: 1.875rem;   /* ~ text-3xl */
+      font-weight: 700;      /* font-bold */
+      margin-top: 1.5rem;    /* mt-6 */
+      margin-bottom: 1rem;   /* mb-4 */
+      color: #4338ca;        /* text-indigo-700 */
+    }
+
+    article.markdown h2 {
+      font-size: 1.5rem;     /* ~ text-2xl */
+      font-weight: 600;      /* font-semibold */
+      margin-top: 1.25rem;   /* mt-5 */
+      margin-bottom: 0.75rem;/* mb-3 */
+      color: #4f46e5;        /* text-indigo-600 */
+    }
+
+    article.markdown h3 {
+      font-size: 1.25rem;    /* ~ text-xl */
+      font-weight: 600;      /* font-semibold */
+      margin-top: 1rem;      /* mt-4 */
+      margin-bottom: 0.5rem; /* mb-2 */
+      color: #6366f1;        /* text-indigo-500 */
+    }
+
+    article.markdown p {
+      margin-bottom: 1rem;   /* mb-4 */
+      line-height: 1.625;    /* leading-relaxed */
+      color: #374151;        /* text-gray-700 */
+    }
+
+    article.markdown ul, article.markdown ol {
+      list-style-type: disc; /* list-disc */
+      padding-left: 1.25rem; /* pl-5 */
+      margin-bottom: 1rem;   /* mb-4 */
+    }
+
+    article.markdown ol {
+      list-style-type: decimal;
+    }
+
+    article.markdown li {
+      margin-bottom: 0.25rem; /* mb-1 */
+    }
+
+    article.markdown a {
+      color: #4f46e5;        /* text-indigo-600 */
+      text-decoration: underline;
+    }
+    article.markdown a:hover {
+      color: #3730a3;        /* hover:text-indigo-800 */
+    }
+
+    article.markdown blockquote {
+      border-left: 4px solid #6366f1; /* border-indigo-500 */
+      padding-left: 1rem;             /* pl-4 */
+      font-style: italic;
+      color: #4b5563;                 /* text-gray-600 */
+      margin: 1rem 0;                 /* my-4 */
+    }
+
+    article.markdown table {
+      border-collapse: collapse;
+      width: 100%; 
+      margin: 1rem 0; /* my-4 */
+    }
+
+    article.markdown th,
+    article.markdown td {
+      border: 1px solid #d1d5db; /* border-gray-300 */
+      padding: 0.5rem 0.75rem;   /* px-3 py-2 */
+      text-align: left;
+    }
+
+    article.markdown th {
+      background-color: #f9fafb; /* bg-gray-50 */
+      font-weight: 600;          /* font-semibold */
+    }
+
+    article.markdown hr {
+      border: none;
+      border-top: 1px solid #e5e7eb; /* border-gray-200 */
+      margin: 2rem 0;
+    }
+
+    article.markdown strong {
+      font-weight: 600; /* font-semibold */
+    }
+
+    article.markdown em {
+      font-style: italic;
+    }
+
+    article.markdown code {
+      background-color: #f3f4f6; /* bg-gray-100 */
+      padding: 0.125rem 0.25rem;  /* px-1 py-0.5 */
+      border-radius: 0.25rem;     /* rounded */
+      font-family: monospace;
+      font-size: 0.875rem;       /* text-sm */
+    }
+
+    article.markdown pre {
+      background-color: #f3f4f6; /* bg-gray-100 */
+      padding: 1rem;              /* p-4 */
+      border-radius: 0.5rem;      /* rounded-lg */
+      overflow-x: auto;
+      margin: 1rem 0;             /* my-4 */
+    }
+
+    article.markdown pre code {
+      background-color: transparent;
+      padding: 0;
+    }
+    </style>
+
+    <!-- JSON-LD Schema.org -->
+    {% if schema_json %}
+    <script type="application/ld+json">
+    {{ schema_json | safe }}
+    </script>
+    {% endif %}
+
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="{{ title }}{% if site_name %} - {{ site_name }}{% endif %}" />
+    <meta property="og:description" content="{{ description | default(title + ' - Informations détaillées et contenu de qualité.') }}" />
+    <meta property="og:image" content="{{ og_image | default('https://placehold.co/1200x630/4338ca/ffffff?text=' + title | urlencode) }}" />
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:type" content="article" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ title }}{% if site_name %} - {{ site_name }}{% endif %}" />
+    <meta name="twitter:description" content="{{ description | default(title + ' - Informations détaillées et contenu de qualité.') }}" />
+    <meta name="twitter:image" content="{{ og_image | default('https://placehold.co/1200x630/4338ca/ffffff?text=' + title | urlencode) }}" />
+  </head>
+  <body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            {% if logo_icon %}
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+              {{ logo_icon | safe }}
+            </div>
+            {% else %}
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            {% endif %}
+            <div>
+              <span class="text-xl font-bold text-gray-900">{{ site_name | default('Mon Site') }}</span>
+              {% if tagline %}
+              <p class="text-sm text-gray-600">{{ tagline }}</p>
+              {% endif %}
+            </div>
+          </div>
+          {% if cta_button %}
+          <a href="{{ cta_button.url }}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+            {{ cta_button.text }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <!-- Fil d'Ariane -->
+    {% if breadcrumbs %}
+    <nav class="bg-gray-100 border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <ol class="flex items-center space-x-2 text-sm">
+          {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center">
+            {% if not loop.first %}
+            <svg class="w-4 h-4 text-gray-400 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+            {% endif %}
+            {% if breadcrumb.url and not loop.last %}
+            <a href="{{ breadcrumb.url }}" class="text-blue-600 hover:text-blue-800 transition-colors">
+              {% if loop.first %}
+              <svg class="w-4 h-4 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+              </svg>
+              {% endif %}
+              {{ breadcrumb.name }}
+            </a>
+            {% else %}
+            <span class="text-gray-700 font-medium">{{ breadcrumb.name }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </nav>
+    {% endif %}
+
+    <!-- Hero Section (optionnel) -->
+    {% if show_hero %}
+    <section class="relative bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+      {% if hero_background %}
+      <div class="absolute inset-0 bg-blue-900/20"></div>
+      <div class="absolute inset-0">
+        {% if hero_background.type == 'image' %}
+        <img src="{{ hero_background.url }}" alt="{{ hero_background.alt | default('') }}" class="w-full h-full object-cover opacity-30" />
+        {% elif hero_background.type == 'video' %}
+        <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover opacity-30 pointer-events-none">
+          <source src="{{ hero_background.url }}" type="video/mp4" />
+        </video>
+        {% endif %}
+      </div>
+      {% endif %}
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">{{ title }}</h1>
+        {% if subtitle %}
+        <p class="text-xl mb-8 text-blue-100">{{ subtitle }}</p>
+        {% endif %}
+        {% if hero_cta %}
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          {% for cta in hero_cta %}
+          <a href="{{ cta.url }}" class="{{ cta.class | default('bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-colors') }}">
+            {{ cta.text }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Contenu principal -->
+    <section class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if not show_hero %}
+        <div class="mb-8">
+          <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ title }}</h1>
+          {% if subtitle %}
+          <p class="text-xl text-gray-600">{{ subtitle }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        
+        <article class="markdown prose prose-lg max-w-none">
+          {{ content | safe }}
+        </article>
+
+        {% if content_cta %}
+        <div class="mt-12 text-center p-8 bg-blue-50 rounded-lg border border-blue-200">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">{{ content_cta.title }}</h3>
+          {% if content_cta.description %}
+          <p class="text-gray-600 mb-6">{{ content_cta.description }}</p>
+          {% endif %}
+          <a href="{{ content_cta.url }}" class="{{ content_cta.class | default('bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-block') }}">
+            {{ content_cta.text }}
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Section supplémentaire (optionnelle) -->
+    {% if additional_section %}
+    <section class="py-16 bg-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ additional_section.title }}</h2>
+          {% if additional_section.description %}
+          <p class="text-lg text-gray-600">{{ additional_section.description }}</p>
+          {% endif %}
+        </div>
+        
+        {% if additional_section.content %}
+        <div class="prose prose-lg max-w-none mx-auto">
+          {{ additional_section.content | safe }}
+        </div>
+        {% endif %}
+
+        {% if additional_section.items %}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {% for item in additional_section.items %}
+          <div class="bg-white rounded-lg shadow-md p-6">
+            {% if item.icon %}
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+              {{ item.icon | safe }}
+            </div>
+            {% endif %}
+            <h3 class="text-xl font-bold text-gray-900 mb-2">{{ item.title }}</h3>
+            {% if item.description %}
+            <p class="text-gray-600">{{ item.description }}</p>
+            {% endif %}
+            {% if item.link %}
+            <a href="{{ item.link.url }}" class="text-blue-600 hover:text-blue-800 font-medium mt-2 inline-block">
+              {{ item.link.text }} →
+            </a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-lg font-bold mb-4">{{ site_name | default('Mon Site') }}</h3>
+            {% if footer_description %}
+            <p class="text-gray-400">{{ footer_description }}</p>
+            {% endif %}
+            {% if footer_info %}
+            <div class="mt-4">
+              {% for info in footer_info %}
+              <p class="text-sm text-gray-400">{{ info }}</p>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+          
+          {% if footer_links %}
+          <div>
+            <h4 class="text-lg font-semibold mb-4">{{ footer_links.title | default('Liens utiles') }}</h4>
+            <ul class="space-y-2 text-gray-400">
+              {% for link in footer_links.items %}
+              <li><a href="{{ link.url }}" class="hover:text-white transition-colors">{{ link.text }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          
+          {% if contact_info %}
+          <div>
+            <h4 class="text-lg font-semibold mb-4">{{ contact_info.title | default('Contact') }}</h4>
+            <div class="space-y-2 text-gray-400">
+              {% for contact in contact_info.items %}
+              <p>{{ contact.icon | safe }} {{ contact.text }}</p>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+          <p>&copy; {{ current_year | default('2024') }} {{ site_name | default('Mon Site') }} - {{ copyright_text | default('Tous droits réservés') }}</p>
+          {% if legal_links %}
+          <div class="mt-2 space-x-4">
+            {% for link in legal_links %}
+            <a href="{{ link.url }}" class="hover:text-white transition-colors text-sm">{{ link.text }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+{% if schema_json %} {% endif %}
+{% if logo_icon %}
+{{ logo_icon | safe }}
+{% endif %}
+{{ domain_name | default('Mon Site') }} {% if tagline %}
+{{ tagline }}
+
+{% endif %}
+{% if cta_button %} {{ cta_button.text }} {% endif %}
+{% if breadcrumbs %}
+{% for breadcrumb in breadcrumbs %}
+{% if breadcrumb.url and not loop.last %} {{ breadcrumb.name }} {% else %} {{ breadcrumb.name }} {% endif %}
+{% endfor %}
+{% endif %} {% if show_hero %}
+{% if hero_background %}
+{% if hero_background.type == 'image' %} {{ hero_background.alt | default('') }} {% elif hero_background.type == 'video' %} 
+ {% endif %}
+{% endif %}
+{{ title }}
+{% if subtitle %}
+{{ subtitle }}
+
+{% endif %} {% if hero_cta %}
+{% for cta in hero_cta %} {{ cta.text }} {% endfor %}
+{% endif %}
+{% endif %}
+{% if not show_hero %}
+{{ title }}
+{% if subtitle %}
+{{ subtitle }}
+
+{% endif %}
+{% endif %}
+{{ content | safe }}
+{% if content_cta %}
+{{ content_cta.title }}
+{% if content_cta.description %}
+{{ content_cta.description }}
+
+{% endif %} {{ content_cta.text }}
+{% endif %}
+{% if additional_section %}
+{{ additional_section.title }}
+{% if additional_section.description %}
+{{ additional_section.description }}
+
+{% endif %}
+{% if additional_section.content %}
+{{ additional_section.content | safe }}
+{% endif %} {% if additional_section.items %}
+{% for item in additional_section.items %}
+{% if item.icon %}
+{{ item.icon | safe }}
+{% endif %}
+{{ item.title }}
+{% if item.description %}
+{{ item.description }}
+
+{% endif %} {% if item.link %} {{ item.link.text }} {% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}
+{{ domain_name | default('Mon Site') }}
+{% if footer_description %}
+{{ footer_description }}
+
+{% endif %} {% if footer_info %}
+{% for info in footer_info %}
+{{ info }}
+
+{% endfor %}
+{% endif %}
+{% if footer_links %}
+{{ footer_links.title | default('Liens utiles') }}
+{% for link in footer_links.items %}
+{{ link.text }}
+{% endfor %}
+{% endif %} {% if contact_info %}
+{{ contact_info.title | default('Contact') }}
+{% for contact in contact_info.items %}
+{{ contact.icon | safe }} {{ contact.text }}
+
+{% endfor %}
+{% endif %}
+© {{ current_year | default('2024') }} {{ domain_name | default('Mon Site') }} - {{ copyright_text | default('Tous droits réservés') }}
+
+{% if legal_links %}
+{% for link in legal_links %} {{ link.text }} {% endfor %}
+{% endif %}

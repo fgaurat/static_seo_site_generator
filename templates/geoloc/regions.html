@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Régions de France - Guide Géographique</title>
+    <meta name="description" content="Découvrez toutes les régions de France avec leurs départements et communes. Guide géographique complet des régions françaises.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        france: {
+                            blue: '#0055A4',
+                            white: '#FFFFFF',
+                            red: '#EF4135'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-france-blue text-white shadow-lg">
+        <div class="container mx-auto px-6 py-8">
+            <h1 class="text-4xl font-bold text-center mb-4">
+                🇫🇷 Régions de France
+            </h1>
+            <p class="text-xl text-center text-blue-100 max-w-3xl mx-auto">
+                Explorez les {{ regions|length }} régions françaises, leurs départements et communes
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation / Stats -->
+    <section class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-6 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <div class="text-3xl font-bold text-france-blue mb-2">{{ regions|length }}</div>
+                    <div class="text-gray-600">Régions</div>
+                </div>
+                <div class="bg-red-50 rounded-lg p-4">
+                    <div class="text-3xl font-bold text-france-red mb-2">{{ total_departements }}</div>
+                    <div class="text-gray-600">Départements</div>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <div class="text-3xl font-bold text-green-600 mb-2">{{ total_communes }}</div>
+                    <div class="text-gray-600">Communes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regions Grid -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for region in regions %}
+            <article class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
+                <!-- Region Header -->
+                <div class="bg-gradient-to-r from-france-blue to-blue-600 text-white p-6">
+                    <h2 class="text-2xl font-bold mb-2">{{ region.nom_region }}</h2>
+                    <p class="text-blue-100">Code région: {{ region.code_region }}</p>
+                </div>
+
+                <!-- Region Content -->
+                <div class="p-6">
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="text-center bg-gray-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-gray-800">{{ region.departements|length }}</div>
+                            <div class="text-sm text-gray-600">Départements</div>
+                        </div>
+                        <div class="text-center bg-gray-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-gray-800">{{ region.communes|length }}</div>
+                            <div class="text-sm text-gray-600">Communes</div>
+                        </div>
+                    </div>
+
+                    <!-- Départements -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 border-b border-gray-200 pb-2">
+                            Départements
+                        </h3>
+                        <div class="space-y-2">
+                            {% for dept in region.departements[:5] %}
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-700">{{ dept.nom_departement }}</span>
+                                <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">
+                                    {{ dept.code_departement }}
+                                </span>
+                            </div>
+                            {% endfor %}
+                            {% if region.departements|length > 5 %}
+                            <div class="text-sm text-gray-500 italic">
+                                ... et {{ region.departements|length - 5 }} autres
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Principales villes -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 border-b border-gray-200 pb-2">
+                            Principales communes
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            {% for ville in region.principales_villes[:8] %}
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+                                {{ ville.nom_commune_complet }}
+                            </span>
+                            {% endfor %}
+                            {% if region.principales_villes|length > 8 %}
+                            <span class="text-gray-500 text-xs">+{{ region.principales_villes|length - 8 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="pt-4 border-t border-gray-200">
+                        <a href="#" class="w-full bg-france-blue hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 block text-center">
+                            Explorer {{ region.nom_region }}
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Search Section -->
+    <section class="bg-white py-12 border-t">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">
+                    Rechercher une commune
+                </h2>
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Rechercher une ville, un code postal..." 
+                        class="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-full focus:border-france-blue focus:outline-none focus:ring-2 focus:ring-blue-200"
+                        id="searchInput"
+                    >
+                    <button class="absolute right-2 top-2 bg-france-blue hover:bg-blue-700 text-white px-6 py-2 rounded-full transition-colors duration-200">
+                        🔍 Rechercher
+                    </button>
+                </div>
+                <p class="text-gray-600 mt-4">
+                    Trouvez rapidement une commune parmi les {{ total_communes }} communes de France
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">À propos</h3>
+                    <p class="text-gray-300">
+                        Guide géographique complet des régions, départements et communes de France.
+                        Données officielles et mises à jour régulièrement.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Navigation</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Toutes les régions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Départements</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Communes</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Codes postaux</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <p class="text-gray-300">
+                        Pour toute question ou suggestion concernant ce guide géographique.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Guide Géographique France. Données géographiques officielles.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript pour la recherche -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.toLowerCase();
+                // Ici vous pouvez ajouter la logique de recherche
+                console.log('Recherche:', searchTerm);
+            }
+        });
+    </script>
+</body>
+</html>

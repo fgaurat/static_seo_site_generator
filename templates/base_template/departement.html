@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonical_url }}" />
+    
+    <meta property="og:title" content="{{ og_title }}" />
+    <meta property="og:description" content="{{ og_description }}" />
+    <meta property="og:image" content="{{ og_image }}" />
+    <meta property="og:url" content="{{ og_url }}" />
+    
+    <meta property="twitter:title" content="{{ twitter_title }}" />
+    <meta property="twitter:description" content="{{ twitter_description }}" />
+    <meta property="twitter:image" content="{{ twitter_image }}" />
+    <meta property="twitter:url" content="{{ twitter_url }}" />
+    
+    {% if schema_data %}
+    <script type="application/ld+json">
+    {{ schema_data | safe }}
+    </script>
+    {% endif %}
+</head>
+<body>
+    <header>
+        <div>
+            <div>
+                <div>
+                    <h1>{{ site_name }}</h1>
+                    <p>{{ site_tagline }}</p>
+                </div>
+                {% if header_cta %}
+                <a href="{{ header_cta.url }}">{{ header_cta.text }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div>
+            <ol>
+                <li>
+                    <a href="/">Accueil</a>
+                </li>
+                <li>
+                    <span>{{ title }}</span>
+                </li>
+            </ol>
+        </div>
+    </nav>
+
+    <section>
+        {% if hero_video %}
+        <video autoplay muted loop playsinline>
+            <source src="{{ hero_video }}" type="video/mp4">
+            <img src="{{ hero_image }}" alt="{{ hero_image_alt }}">
+        </video>
+        {% endif %}
+        
+        <div>
+            <div>
+                <h1>{{ hero_title }}</h1>
+                <p>{{ hero_description }}</p>
+                
+                {% if hero_buttons %}
+                <div>
+                    {% for button in hero_buttons %}
+                    <a href="{{ button.url }}">{{ button.text }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    {% if advantages_section %}
+    <section>
+        <div>
+            {% if advantages_section.title %}
+            <div>
+                <h2>{{ advantages_section.title }}</h2>
+            </div>
+            {% endif %}
+            
+            <div>
+                {% for advantage in advantages_section.advantages %}
+                <div>
+                    <div>{{ advantage.icon | safe }}</div>
+                    <h3>{{ advantage.title }}</h3>
+                    <p>{{ advantage.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if main_cities_section %}
+    <section>
+        <div>
+            <div>
+                <h2>{{ main_cities_section.title }}</h2>
+                {% if main_cities_section.description %}
+                <p>{{ main_cities_section.description }}</p>
+                {% endif %}
+            </div>
+            
+            <div>
+                {% for ville in main_cities_section.cities %}
+                <div>
+                    <div>
+                        <h3>{{ ville.nom_commune }}</h3>
+                        {% if ville.code_postal %}
+                        <span>{{ ville.code_postal }}</span>
+                        {% endif %}
+                    </div>
+                    {% if ville.nbr_habitants %}
+                    <p>{{ ville.nbr_habitants }} habitant{{ 's' if ville.nbr_habitants > 1 else '' }}</p>
+                    {% endif %}
+                    <a href="{{ ville.url }}">{{ ville.link_text }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if all_cities_section %}
+    <section>
+        <div>
+            <div>
+                <h2>{{ all_cities_section.title }}</h2>
+                {% if all_cities_section.description %}
+                <p>{{ all_cities_section.description }}</p>
+                {% endif %}
+            </div>
+            
+            <div>
+                {% for ville in all_cities_section.cities %}
+                <a href="{{ ville.url }}">
+                    <h4>{{ ville.nom_commune }}</h4>
+                    {% if ville.code_postal %}
+                    <p>{{ ville.code_postal }}</p>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if related_departments_section %}
+    <section>
+        <div>
+            <div>
+                <h2>{{ related_departments_section.title }}</h2>
+                {% if related_departments_section.description %}
+                <p>{{ related_departments_section.description }}</p>
+                {% endif %}
+            </div>
+            
+            <div>
+                {% for dep in related_departments_section.departments %}
+                <a href="{{ dep.url }}">
+                    <h3>{{ dep.nom }}</h3>
+                    <p>{{ dep.link_text }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if final_cta %}
+    <section>
+        <div>
+            <h2>{{ final_cta.title }}</h2>
+            <p>{{ final_cta.description }}</p>
+            
+            {% if final_cta.buttons %}
+            <div>
+                {% for button in final_cta.buttons %}
+                <a href="{{ button.url }}">{{ button.text }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <footer>
+        <div>
+            <div>
+                <div>
+                    <h3>{{ site_name }}</h3>
+                    <p>{{ footer_description }}</p>
+                </div>
+                
+                {% if footer_sections %}
+                {% for section in footer_sections %}
+                <div>
+                    <h4>{{ section.title }}</h4>
+                    <ul>
+                        {% for item in section.items %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                {% if footer_contact %}
+                <div>
+                    <h4>{{ footer_contact.title }}</h4>
+                    <div>
+                        {% for contact in footer_contact.items %}
+                        <p>{{ contact }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div>
+                <p>&copy; {{ current_year }} {{ site_name }}. {{ copyright_text }}</p>
+                {% if legal_links %}
+                <div>
+                    {% for link in legal_links %}
+                    <a href="{{ link.url }}">{{ link.text }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

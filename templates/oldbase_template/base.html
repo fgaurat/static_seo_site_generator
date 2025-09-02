@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    {% block head %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>{% block title %}{{ metaData.title | default('Site par défaut') }}{% endblock %}</title>
+    
+    <!-- Meta tags SEO -->
+    <meta name="description" content="{{ metaData.description | default('Description par défaut') }}" />
+    <meta name="author" content="{{ metaData.author | default('Auteur') }}" />
+    
+    <!-- URL canonique -->
+    <link rel="canonical" href="{{ canonical | default(current_url) }}" />
+    
+    <!-- CSS Framework -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}" />
+    <meta property="og:description" content="{{ metaData.description | default('Description par défaut') }}" />
+    <meta property="og:url" content="{{ canonical | default(current_url) }}" />
+    <meta property="og:site_name" content="{{ metaData.siteName | default('Mon Site') }}" />
+    <meta property="og:image" content="{{ metaData.ogImage | default('/theme/images/logo.png') }}" />
+    <meta property="og:image:secure_url" content="{{ metaData.ogImage | default('/theme/images/logo.png') }}" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{% block twitter_title %}{{ self.title() }}{% endblock %}" />
+    <meta name="twitter:description" content="{{ metaData.description | default('Description par défaut') }}" />
+    <meta name="twitter:image" content="{{ metaData.twitterImage | default('/theme/images/logo.png') }}" />
+    <meta name="twitter:url" content="{{ canonical | default(current_url) }}" />
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" 
+          title="{% block rss_title %}{{ self.title() }}{% endblock %}" 
+          href="{{ current_url | default('') }}feed/" />
+    
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    
+    <!-- Bloc pour CSS personnalisé -->
+    {% block extra_css %}{% endblock %}
+    
+    {% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <!-- Header -->
+    {% block header %}{% endblock %}
+    
+    <!-- Navigation -->
+    {% block navigation %}{% endblock %}
+    
+    <!-- Contenu principal -->
+    <main id="content" class="{% block content_class %}{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="{% block footer_class %}{% endblock %}">
+      {% block footer %}
+      <div class="text-center py-4 text-gray-600">
+        &copy; {{ current_year | default('2025') }} 
+        <a href="{{ metaData.siteUrl | default('#') }}" class="text-blue-600 hover:text-blue-800">
+          {{ metaData.siteName | default('Mon Site') }}
+        </a>
+        - Tous droits réservés
+      </div>
+      {% endblock %}
+    </footer>
+    
+    <!-- Scripts JavaScript -->
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    <h1>Département {{ title }}</h1>
+
+    <h2>Top Villes de France</h2>
+    <ul>
+      {% for ville in top_villes_from_france %}
+
+      <li>
+        <a href="/{{ville.slug_nom_departement}}/{{ville.slug_nom_commune}}"
+          >{{ ville.nom_commune }} ({{ ville.code_postal }})</a
+        >
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h2>Top Villes du département</h2>
+    <ul>
+      {% for ville in top_villes_departement %}
+
+      <li>
+        <a href="/{{ ville.slug_nom_departement }}/{{ ville.slug_nom_commune }}"
+          >{{ ville.nom_commune }} ({{ (ville.code_postal|string).rjust(5, '0')
+          }}) ({{ ville.nbr_habitants }} habitant{{ 's' if ville.nbr_habitants > 1 else '' }})</a
+        >
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h2>Les départements limitrophes</h2>
+    <ul>
+      {% for dep in departements_limitrophes %}
+      <li><a href="/{{ dep.adjacent_slug_nom }}">{{ dep.adjacent_nom }}</a></li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

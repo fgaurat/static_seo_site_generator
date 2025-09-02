@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élagage Pro - Entretien & Abattage d'Arbres</title>
+  <meta name="description" content="Élagage, abattage, taille, rognage de souche, entretien d’arbres et haies. Intervention rapide, sécurité, devis gratuit. 15 ans d’expérience." />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-green-200 text-gray-900 font-sans min-h-screen transition-colors duration-500">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur shadow-md transition-all duration-300">
+    <div class="container mx-auto flex items-center justify-between py-3 px-4">
+      <div class="flex items-center gap-3">
+        <img src="https://placehold.co/60x60?text=Logo" alt="Logo Élagage" class="h-12 w-12 rounded-full shadow-lg border-2 border-green-700">
+        <span class="text-2xl font-extrabold tracking-tight text-green-900">Élagage Pro</span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-lg font-medium">
+        <a href="#" class="hover:text-green-700 transition-colors">Accueil</a>
+        <a href="#services" class="hover:text-green-700 transition-colors">Services</a>
+        <a href="#galerie" class="hover:text-green-700 transition-colors">Galerie</a>
+        <a href="#contact" class="hover:text-green-700 transition-colors">Contact</a>
+      </nav>
+      <!-- Menu burger mobile -->
+      <button id="menu-btn" aria-label="Ouvrir le menu" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-green-100 transition">
+        <svg class="w-7 h-7 text-green-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile (hidden by default, shown with JS) -->
+    <nav id="mobile-menu" class="hidden flex-col gap-4 px-4 pb-4 md:hidden bg-white/95 backdrop-blur shadow-lg rounded-b-xl animate-fade-in-down">
+      <a href="#" class="py-2 px-3 rounded hover:bg-green-100 transition">Accueil</a>
+      <a href="#services" class="py-2 px-3 rounded hover:bg-green-100 transition">Services</a>
+      <a href="#galerie" class="py-2 px-3 rounded hover:bg-green-100 transition">Galerie</a>
+      <a href="#contact" class="py-2 px-3 rounded hover:bg-green-100 transition">Contact</a>
+    </nav>
+    <script>
+      // Menu burger simple (2025 UX: instant, accessible)
+      document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn?.addEventListener('click', () => {
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+        });
+      });
+    </script>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[60vh] flex items-center justify-center bg-green-900/80">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+         alt="Élagage arbre"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-60 pointer-events-none select-none" loading="lazy">
+    <div class="relative z-10 max-w-3xl mx-auto text-center text-white py-20 px-4">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg animate-fade-in-up">Élagage, abattage & entretien d’arbres</h1>
+      <p class="text-2xl md:text-3xl mb-8 font-light animate-fade-in-up delay-100">Sécurité, rapidité et respect de l’environnement.<br>15 ans d’expérience à votre service.</p>
+      <a href="#contact" class="inline-block bg-yellow-400/90 text-green-900 font-bold px-10 py-4 rounded-full shadow-xl hover:bg-yellow-300/90 hover:scale-105 transition-all duration-200 animate-bounce">Demander un devis gratuit</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 px-4 bg-white/80">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-extrabold text-center mb-14 text-green-800 tracking-tight">Nos services</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="group bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-green-100">
+          <div class="bg-green-100 p-4 rounded-full mb-4 shadow group-hover:bg-green-200 transition">
+            <svg class="w-10 h-10 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 text-green-900">Élagage & Taille</h3>
+          <p class="text-center text-lg">Taille douce, sécurisée et respectueuse de vos arbres. Intervention sur toutes hauteurs.</p>
+        </div>
+        <div class="group bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-green-100">
+          <div class="bg-green-100 p-4 rounded-full mb-4 shadow group-hover:bg-green-200 transition">
+            <svg class="w-10 h-10 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 text-green-900">Abattage d’arbres</h3>
+          <p class="text-center text-lg">Abattage contrôlé, même en accès difficile. Gestion des risques et sécurité maximale.</p>
+        </div>
+        <div class="group bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-green-100">
+          <div class="bg-green-100 p-4 rounded-full mb-4 shadow group-hover:bg-green-200 transition">
+            <svg class="w-10 h-10 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 text-green-900">Rognage de souche</h3>
+          <p class="text-center text-lg">Suppression de souches par rognage, pour un terrain propre et prêt à l’aménagement.</p>
+        </div>
+      </div>
+      <div class="mt-14 grid md:grid-cols-2 gap-10">
+        <div class="group bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-green-100">
+          <div class="bg-green-100 p-4 rounded-full mb-4 shadow group-hover:bg-green-200 transition">
+            <svg class="w-10 h-10 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/><path d="M4 12h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 text-green-900">Taille de haies</h3>
+          <p class="text-center text-lg">Entretien, taille et restructuration de vos haies pour un jardin net toute l’année.</p>
+        </div>
+        <div class="group bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-green-100">
+          <div class="bg-green-100 p-4 rounded-full mb-4 shadow group-hover:bg-green-200 transition">
+            <svg class="w-10 h-10 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 text-green-900">Débroussaillage</h3>
+          <p class="text-center text-lg">Débroussaillage de terrains, friches, talus, pour la sécurité incendie et l’esthétique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="galerie" class="py-20 px-4 bg-gradient-to-br from-green-100/80 to-green-200/80">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-extrabold text-center mb-14 text-green-800 tracking-tight">Nos réalisations</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://placehold.co/400x300?text=Avant" alt="Avant élagage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-white text-lg font-bold">Voir</span>
+          </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://placehold.co/400x300?text=Après" alt="Après élagage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-white text-lg font-bold">Voir</span>
+          </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://placehold.co/400x300?text=Abattage" alt="Abattage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-white text-lg font-bold">Voir</span>
+          </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://placehold.co/400x300?text=Haie" alt="Taille de haie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-white text-lg font-bold">Voir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages (Carrousel simple) -->
+  <section class="py-20 px-4 bg-white/80">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-extrabold text-center mb-14 text-green-800 tracking-tight">Ils nous font confiance</h2>
+      <div class="relative">
+        <div class="flex gap-8 overflow-x-auto snap-x pb-4" tabindex="0" aria-label="Témoignages">
+          <div class="min-w-[320px] max-w-md bg-green-50 p-8 rounded-2xl shadow-lg snap-center flex-shrink-0 mr-4">
+            <p class="italic mb-3 text-lg">« Travail rapide et soigné, équipe très professionnelle. Je recommande vivement ! »</p>
+            <span class="font-semibold text-green-900">— Mme Dupont, Rambouillet</span>
+          </div>
+          <div class="min-w-[320px] max-w-md bg-green-50 p-8 rounded-2xl shadow-lg snap-center flex-shrink-0 mr-4">
+            <p class="italic mb-3 text-lg">« Intervention d’urgence après tempête, tout a été sécurisé en quelques heures. Merci ! »</p>
+            <span class="font-semibold text-green-900">— M. Martin, Montfort</span>
+          </div>
+          <div class="min-w-[320px] max-w-md bg-green-50 p-8 rounded-2xl shadow-lg snap-center flex-shrink-0">
+            <p class="italic mb-3 text-lg">« Conseils avisés, devis rapide, résultat impeccable. »</p>
+            <span class="font-semibold text-green-900">— Mme Leroy, Houdan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 px-4 bg-green-900/90 text-white">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl font-extrabold text-center mb-10">Contact & Devis</h2>
+      <form class="space-y-6 bg-white/90 rounded-2xl p-8 shadow-xl" autocomplete="off" aria-label="Formulaire de contact">
+        <div class="flex flex-col md:flex-row gap-4">
+          <input type="text" placeholder="Nom" class="flex-1 p-3 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-400" required aria-label="Nom">
+          <input type="email" placeholder="Email" class="flex-1 p-3 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-400" required aria-label="Email">
+        </div>
+        <input type="text" placeholder="Téléphone" class="w-full p-3 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-400" required aria-label="Téléphone">
+        <textarea placeholder="Votre demande" class="w-full p-3 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-400" rows="4" required aria-label="Votre demande"></textarea>
+        <button type="submit" class="w-full bg-yellow-400/90 text-green-900 font-bold py-3 rounded-full shadow-lg hover:bg-yellow-300/90 hover:scale-105 transition-all duration-200">Envoyer ma demande</button>
+        <p class="text-green-900 text-center mt-2 hidden" id="form-success">Merci, votre demande a bien été envoyée !</p>
+      </form>
+      <div class="mt-10 text-center space-y-2">
+        <p><span class="font-bold">Téléphone :</span> <a href="tel:0987654321" class="underline hover:text-yellow-200">09 87 65 43 21</a></p>
+        <p><span class="font-bold">Zone d’intervention :</span> Yvelines (78), Eure-et-Loir (28), et alentours</p>
+      </div>
+    </div>
+    <script>
+      // Feedback visuel formulaire (simulation UX 2025)
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('form[aria-label="Formulaire de contact"]');
+        const success = document.getElementById('form-success');
+        form?.addEventListener('submit', e => {
+          e.preventDefault();
+          form.classList.add('opacity-50', 'pointer-events-none');
+          setTimeout(() => {
+            form.classList.remove('opacity-50', 'pointer-events-none');
+            success.classList.remove('hidden');
+            setTimeout(() => success.classList.add('hidden'), 4000);
+            form.reset();
+          }, 1200);
+        });
+      });
+    </script>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white/90 text-green-900 py-8 mt-8 border-t border-green-200">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-4 gap-4">
+      <div class="flex items-center gap-2">
+        <img src="https://placehold.co/40x40?text=Logo" alt="Logo" class="h-8 w-8 rounded-full border border-green-700">
+        <span class="font-semibold">Élagage Pro</span>
+      </div>
+      <div class="flex gap-4 items-center">
+        <a href="#" class="hover:text-green-700 underline text-sm">Mentions légales</a>
+        <a href="#" class="hover:text-green-700 underline text-sm">Accessibilité</a>
+        <a href="#" class="hover:text-green-700 underline text-sm">Plan du site</a>
+        <button id="dark-toggle" aria-label="Activer/désactiver le mode sombre" class="ml-4 p-2 rounded-full bg-green-100 hover:bg-green-200 transition">
+          <svg class="w-6 h-6 text-green-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m8.66-8.66l-.71.71M4.05 4.05l-.71.71M21 12h-1M4 12H3m16.24 4.24l-.71-.71M4.05 19.95l-.71-.71" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="5" />
+          </svg>
+        </button>
+      </div>
+      <div class="text-xs text-center md:text-right">
+        <p>&copy; 2025 Élagage Pro – Tous droits réservés.</p>
+        <div class="flex gap-2 justify-center md:justify-end mt-1">
+          <a href="#" aria-label="Facebook" class="hover:text-green-700"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.5 9.95v-7.05h-2.1v-2.9h2.1V9.5c0-2.07 1.23-3.22 3.12-3.22.9 0 1.84.16 1.84.16v2.02h-1.04c-1.03 0-1.35.64-1.35 1.3v1.56h2.3l-.37 2.9h-1.93v7.05A10 10 0 0022 12z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="hover:text-green-700"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 110 10.5 5.25 5.25 0 010-10.5zm0 1.5a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zm5.25.75a1 1 0 110 2 1 1 0 010-2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Dark mode toggle (UX 2025)
+      document.getElementById('dark-toggle')?.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        if(document.body.classList.contains('dark')) {
+          document.body.classList.add('bg-gray-900', 'text-white');
+          document.body.classList.remove('bg-gradient-to-br', 'from-green-50', 'to-green-200', 'text-gray-900');
+        } else {
+          document.body.classList.remove('bg-gray-900', 'text-white');
+          document.body.classList.add('bg-gradient-to-br', 'from-green-50', 'to-green-200', 'text-gray-900');
+        }
+      });
+    </script>
+  </footer>
+
+  <!-- Animations Tailwind (2025) -->
+  <style>
+    @keyframes fade-in-up { from { opacity:0; transform:translateY(30px);} to { opacity:1; transform:translateY(0);} }
+    @keyframes fade-in-down { from { opacity:0; transform:translateY(-30px);} to { opacity:1; transform:translateY(0);} }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+    .animate-fade-in-up { animation: fade-in-up 1s cubic-bezier(.4,0,.2,1) both; }
+    .animate-fade-in-down { animation: fade-in-down 0.7s cubic-bezier(.4,0,.2,1) both; }
+    .animate-bounce { animation: bounce 1.5s infinite; }
+    .delay-100 { animation-delay: .1s; }
+  </style>
+</body>
+</html>

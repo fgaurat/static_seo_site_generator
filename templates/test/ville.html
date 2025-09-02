@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    <h1>Ville {{ title }}</h1>
+
+
+    <h2>Les entreprises locales</h2>
+
+    <div>
+      {% for business in business_data %}
+      <div>
+        <h3>{{ business.title }}</h3>
+        <img src="{{ business.main_image }}" alt="{{ business.title }}" />
+        <p>{{ business.category }}</p>
+        <p>{{ business.title }}</p>
+        <p>{{ business.address }}</p>
+        <p>{{ business.phone }}</p>
+        <p>{{ business.rating.value }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>Les villes limitrophes</h2>
+    <ul>
+      {% for ville in villes_limitrophes %}
+      <li><a href="/{{ ville.slug_nom_departement }}/{{ ville.slug_nom_commune }}">
+        {{ ville.nom_commune }} 
+        ({{ (ville.code_postal|string).rjust(5, '0')}}) 
+
+        {% if ville.nbr_habitants %}
+        ({{ ville.nbr_habitants }} habitant{{ 's' if ville.nbr_habitants > 1 else '' }})
+        {% endif %}
+      </a></li>
+      {% endfor %}
+    </ul>
+    
+    
+    <h2>Top Villes de France</h2>
+    <ul>
+        {% for ville in top_villes_from_france %}
+
+      <li>
+        <a href="/{{ville.slug_nom_departement}}/{{ville.slug_nom_commune}}">{{ ville.nom_commune }} ({{ ville.code_postal }})</a>
+        
+      </li>
+        {% endfor %}
+    </ul>
+
+
+    <h2>Top Villes du département</h2>
+    <ul>
+      
+      {% for ville in top_villes_departement %}
+      <li>
+        <a href="/{{ ville.slug_nom_departement }}/{{ ville.slug_nom_commune }}">{{ ville.nom_commune }} ({{ (ville.code_postal|string).rjust(5, '0') }})</a>
+      </li>
+      {% endfor %}
+    </ul>
+
+  </body>
+</html>

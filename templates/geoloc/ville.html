@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ville.nom_commune_complet }} ({{ ville.code_postal }}) - {{ ville.nom_departement }}</title>
+    <meta name="description" content="Découvrez {{ ville.nom_commune_complet }}, commune de {{ ville.nom_departement }} en région {{ ville.nom_region }}. Population: {{ ville.nb_habitants }} habitants. Code postal: {{ ville.code_postal }}.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        france: {
+                            blue: '#0055A4',
+                            white: '#FFFFFF',
+                            red: '#EF4135'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-france-blue to-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-4">
+                <ol class="flex items-center space-x-2 text-blue-200 text-sm md:text-base">
+                    <li><a href="#" class="hover:text-white transition-colors">🇫🇷 France</a></li>
+                    <li class="text-blue-300">›</li>
+                    <li><a href="#" class="hover:text-white transition-colors">{{ ville.nom_region }}</a></li>
+                    <li class="text-blue-300">›</li>
+                    <li><a href="#" class="hover:text-white transition-colors">{{ ville.nom_departement }}</a></li>
+                    <li class="text-blue-300">›</li>
+                    <li class="text-white font-semibold">{{ ville.nom_commune_complet }}</li>
+                </ol>
+            </nav>
+            
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    🏘️ {{ ville.nom_commune_complet }}
+                </h1>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-2 md:space-y-0 md:space-x-6 text-lg text-blue-100">
+                    <span>📮 {{ ville.code_postal }}</span>
+                    <span class="hidden md:inline">•</span>
+                    <span>🏛️ {{ ville.nom_departement }}</span>
+                    <span class="hidden md:inline">•</span>
+                    <span>👥 {{ ville.nb_habitants }} habitants</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stats -->
+    <section class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-6 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <div class="text-2xl md:text-3xl font-bold text-france-blue mb-1">{{ ville.code_postal }}</div>
+                    <div class="text-xs md:text-sm text-gray-600">Code postal</div>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <div class="text-2xl md:text-3xl font-bold text-green-600 mb-1">{{ ville.nb_habitants }}</div>
+                    <div class="text-xs md:text-sm text-gray-600">Habitants</div>
+                </div>
+                <div class="bg-red-50 rounded-lg p-4">
+                    <div class="text-2xl md:text-3xl font-bold text-france-red mb-1">{{ ville.code_departement }}</div>
+                    <div class="text-xs md:text-sm text-gray-600">Département</div>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <div class="text-2xl md:text-3xl font-bold text-purple-600 mb-1">{{ ville.code_region }}</div>
+                    <div class="text-xs md:text-sm text-gray-600">Région</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column - Main Info -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Informations générales -->
+                <section class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-4">
+                        ℹ️ Informations générales
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-700 mb-2">Identification</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Nom officiel:</span>
+                                        <span class="font-medium">{{ ville.nom_commune_complet }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Code INSEE:</span>
+                                        <span class="font-medium">{{ ville.code_commune_INSEE }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Code commune:</span>
+                                        <span class="font-medium">{{ ville.code_commune }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-700 mb-2">Démographie</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Population:</span>
+                                        <span class="font-medium text-green-600">{{ ville.nb_habitants }} hab.</span>
+                                    </div>
+                                    {% if ville.nb_habitants > 0 %}
+                                    <div class="text-xs text-gray-500 mt-2">
+                                        {% if ville.nb_habitants < 500 %}
+                                        🏘️ Petite commune
+                                        {% elif ville.nb_habitants < 2000 %}
+                                        🏘️ Village
+                                        {% elif ville.nb_habitants < 10000 %}
+                                        🏙️ Bourg
+                                        {% elif ville.nb_habitants < 50000 %}
+                                        🏙️ Petite ville
+                                        {% else %}
+                                        🏙️ Ville importante
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-700 mb-2">Localisation administrative</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Région:</span>
+                                        <span class="font-medium">{{ ville.nom_region }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Département:</span>
+                                        <span class="font-medium">{{ ville.nom_departement }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Code département:</span>
+                                        <span class="font-medium">{{ ville.code_departement }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-700 mb-2">Postal</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Code postal:</span>
+                                        <span class="font-medium text-france-blue">{{ ville.code_postal }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Libellé:</span>
+                                        <span class="font-medium">{{ ville.libelle_acheminement }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Géolocalisation -->
+                <section class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-4">
+                        🗺️ Géolocalisation
+                    </h2>
+                    
+                    <!-- Carte interactive -->
+                    <div class="mb-8">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-100 mb-4">
+                            <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                🗺️ Localisation de {{ ville.nom_commune_complet }}
+                            </h3>
+                            <p class="text-sm text-gray-600">
+                                Carte interactive centrée sur la commune avec marqueur de position
+                            </p>
+                        </div>
+                        <div id="map" class="w-full h-96 rounded-lg border-2 border-gray-200 shadow-inner"></div>
+                        <div class="mt-2 text-xs text-gray-500 text-center">
+                            📍 Position exacte : {{ "%.6f"|format(ville.latitude) }}°, {{ "%.6f"|format(ville.longitude) }}°
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-100">
+                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                                📍 Coordonnées GPS
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Latitude:</span>
+                                    <span class="font-mono text-sm bg-white px-2 py-1 rounded">{{ "%.6f"|format(ville.latitude) }}°</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Longitude:</span>
+                                    <span class="font-mono text-sm bg-white px-2 py-1 rounded">{{ "%.6f"|format(ville.longitude) }}°</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-blue-200">
+                                <button id="centerMapBtn" class="w-full bg-france-blue hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm">
+                                    🎯 Centrer la carte
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-6 border border-green-100">
+                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                                🧭 Navigation
+                            </h3>
+                            <div class="space-y-3">
+                                <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm">
+                                    📱 Ouvrir dans Maps
+                                </button>
+                                <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm">
+                                    📋 Copier les coordonnées
+                                </button>
+                                <button class="w-full bg-orange-100 hover:bg-orange-200 text-orange-800 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm">
+                                    🚗 Calculer un itinéraire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Villes proches -->
+                <section class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-4">
+                        🏘️ Communes du département {{ ville.nom_departement }}
+                    </h2>
+                    
+                    <div class="text-center py-8 text-gray-500">
+                        <div class="text-4xl mb-4">🔍</div>
+                        <p>Explorez les autres communes de {{ ville.nom_departement }}</p>
+                        <button class="mt-4 bg-france-blue hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200">
+                            Voir toutes les communes
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8 sticky top-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">⚡ Actions rapides</h3>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full bg-france-blue hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-sm">
+                            📊 Statistiques détaillées
+                        </button>
+                        <button class="w-full bg-green-100 hover:bg-green-200 text-green-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-sm">
+                            🏛️ Services publics
+                        </button>
+                        <button class="w-full bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-sm">
+                            🏪 Commerces & services
+                        </button>
+                        <button class="w-full bg-orange-100 hover:bg-orange-200 text-orange-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-sm">
+                            🎯 Points d'intérêt
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation géographique -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">🧭 Navigation</h3>
+                    
+                    <div class="space-y-2">
+                        <a href="#" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors border-l-4 border-france-blue">
+                            <div class="font-semibold">{{ ville.nom_region }}</div>
+                            <div class="text-sm text-gray-500">Région</div>
+                        </a>
+                        <a href="#" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors border-l-4 border-france-red">
+                            <div class="font-semibold">{{ ville.nom_departement }}</div>
+                            <div class="text-sm text-gray-500">Département ({{ ville.code_departement }})</div>
+                        </a>
+                        <a href="#" class="block w-full text-left px-4 py-3 text-france-blue hover:bg-blue-50 rounded-lg transition-colors border-l-4 border-blue-300 font-semibold">
+                            <div>{{ ville.nom_commune_complet }}</div>
+                            <div class="text-sm text-blue-600">Commune actuelle</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Informations complémentaires -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">📋 Fiche technique</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-2 border-b border-gray-100">
+                            <span class="text-gray-600">Slug ville:</span>
+                            <span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded">{{ ville.slug_ville }}</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-100">
+                            <span class="text-gray-600">Slug département:</span>
+                            <span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded">{{ ville.slug_departement }}</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-100">
+                            <span class="text-gray-600">Slug région:</span>
+                            <span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded">{{ ville.slug_region }}</span>
+                        </div>
+                        {% if ville.ligne_5 %}
+                        <div class="flex justify-between py-2">
+                            <span class="text-gray-600">Ligne 5:</span>
+                            <span class="font-medium">{{ ville.ligne_5 }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Search Section -->
+    <section class="bg-white py-12 border-t">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">
+                    🔍 Rechercher une autre commune
+                </h2>
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Nom de commune, code postal..." 
+                        class="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-full focus:border-france-blue focus:outline-none focus:ring-2 focus:ring-blue-200"
+                        id="searchInput"
+                    >
+                    <button class="absolute right-2 top-2 bg-france-blue hover:bg-blue-700 text-white px-6 py-2 rounded-full transition-colors duration-200">
+                        🔍 Rechercher
+                    </button>
+                </div>
+                <p class="text-gray-600 mt-4">
+                    Explorez les 35 000+ communes de France
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">{{ ville.nom_commune_complet }}</h3>
+                    <p class="text-gray-300">
+                        Commune de {{ ville.nom_departement }} en région {{ ville.nom_region }}.
+                        Population: {{ ville.nb_habitants }} habitants. Code postal: {{ ville.code_postal }}.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Navigation</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Toutes les régions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">{{ ville.nom_region }}</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">{{ ville.nom_departement }}</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Communes de {{ ville.code_departement }}</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Données</h3>
+                    <p class="text-gray-300">
+                        Données géographiques et démographiques officielles.
+                        Code INSEE: {{ ville.code_commune_INSEE }}.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Guide Géographique France - {{ ville.nom_commune_complet }}. Données officielles.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- JavaScript -->
+    <script>
+        // Variables globales pour la carte
+        let map;
+        let marker;
+        const lat = {{ ville.latitude }};
+        const lng = {{ ville.longitude }};
+        const communeName = {{ ville.nom_commune_complet|tojson }};
+        const codePostal = {{ ville.code_postal|tojson }};
+        const departement = {{ ville.nom_departement|tojson }};
+        const nbHabitants = {{ ville.nb_habitants }};
+
+        // Initialisation de la carte Leaflet
+        function initMap() {
+            // Créer la carte centrée sur la commune
+            map = L.map('map').setView([lat, lng], 13);
+
+            // Ajouter les tuiles OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 18
+            }).addTo(map);
+
+            // Créer une icône personnalisée pour le marqueur
+            const customIcon = L.divIcon({
+                html: `
+                    <div style="
+                        background-color: #0055A4;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50% 50% 50% 0;
+                        border: 3px solid white;
+                        transform: rotate(-45deg);
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    ">
+                        <div style="
+                            color: white;
+                            font-size: 12px;
+                            font-weight: bold;
+                            transform: rotate(45deg);
+                        ">🏘️</div>
+                    </div>
+                `,
+                className: 'custom-marker',
+                iconSize: [30, 30],
+                iconAnchor: [15, 30],
+                popupAnchor: [0, -30]
+            });
+
+            // Ajouter le marqueur avec popup
+            marker = L.marker([lat, lng], { icon: customIcon }).addTo(map);
+            
+            // Contenu du popup
+            const popupContent = `
+                <div style="text-align: center; min-width: 200px;">
+                    <h3 style="margin: 0 0 10px 0; color: #0055A4; font-size: 16px; font-weight: bold;">
+                        🏘️ ${communeName}
+                    </h3>
+                    <div style="margin-bottom: 8px;">
+                        <strong>📮 Code postal:</strong> ${codePostal}
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>🏛️ Département:</strong> ${departement}
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>👥 Population:</strong> ${nbHabitants} hab.
+                    </div>
+                    <div style="font-size: 12px; color: #666; margin-top: 10px; padding-top: 8px; border-top: 1px solid #eee;">
+                        📍 ${lat.toFixed(6)}°, ${lng.toFixed(6)}°
+                    </div>
+                </div>
+            `;
+            
+            marker.bindPopup(popupContent);
+
+            // Ouvrir le popup automatiquement
+            marker.openPopup();
+
+            // Ajouter un cercle pour indiquer la zone approximative
+            L.circle([lat, lng], {
+                color: '#0055A4',
+                fillColor: '#0055A4',
+                fillOpacity: 0.1,
+                radius: 1000 // 1km de rayon
+            }).addTo(map);
+        }
+
+        // Centrer la carte sur la commune
+        function centerMap() {
+            if (map && marker) {
+                map.setView([lat, lng], 15);
+                marker.openPopup();
+            }
+        }
+
+        // Initialiser la carte quand le DOM est chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+        });
+
+        // Recherche
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.toLowerCase();
+                console.log('Recherche commune:', searchTerm);
+            }
+        });
+
+        // Centrer la carte
+        document.getElementById('centerMapBtn').addEventListener('click', function() {
+            centerMap();
+            this.textContent = '✅ Carte centrée!';
+            setTimeout(() => {
+                this.textContent = '🎯 Centrer la carte';
+            }, 2000);
+        });
+
+        // Copier les coordonnées
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent.includes('Copier les coordonnées')) {
+                const coords = `${lat}, ${lng}`;
+                navigator.clipboard.writeText(coords).then(function() {
+                    e.target.textContent = '✅ Coordonnées copiées!';
+                    setTimeout(() => {
+                        e.target.textContent = '📋 Copier les coordonnées';
+                    }, 2000);
+                });
+            }
+        });
+
+        // Ouvrir dans Maps
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent.includes('Ouvrir dans Maps')) {
+                const url = `https://www.google.com/maps?q=${lat},${lng}`;
+                window.open(url, '_blank');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Redimensionner la carte si nécessaire
+        window.addEventListener('resize', function() {
+            if (map) {
+                setTimeout(function() {
+                    map.invalidateSize();
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

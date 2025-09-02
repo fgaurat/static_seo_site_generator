@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else site_name }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    <meta property="og:title" content="{{ og_title if og_title else title }}">
+    <meta property="og:description" content="{{ og_description if og_description else description }}">
+    <meta property="og:image" content="{{ og_image }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    
+    <meta property="twitter:title" content="{{ twitter_title if twitter_title else title }}">
+    <meta property="twitter:description" content="{{ twitter_description if twitter_description else description }}">
+    <meta property="twitter:image" content="{{ twitter_image if twitter_image else og_image }}">
+    <meta property="twitter:url" content="{{ canonical_url }}">
+    
+    {% if schema_data %}
+    <script type="application/ld+json">
+    {{ schema_data | safe }}
+    </script>
+    {% endif %}
+  </head>
+  
+  <body>
+    <header>
+      <div>
+        <nav>
+          <div>
+            <h1>{{ site_name }}</h1>
+            <p>{{ site_tagline }}</p>
+          </div>
+          
+          {% if nav_menu %}
+          <div>
+            {% for item in nav_menu %}
+            <a href="{{ item.url }}">{{ item.text }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          
+          <div>
+            {% if header_cta %}
+            <a href="{{ header_cta.url }}">{{ header_cta.text }}</a>
+            {% endif %}
+            <button>☰</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section>
+      {% if hero_video %}
+      <video autoplay muted loop playsinline>
+        <source src="{{ hero_video }}" type="video/mp4">
+      </video>
+      {% endif %}
+      
+      <div>
+        <div>
+          {% if hero_badge %}
+          <div>{{ hero_badge | safe }}</div>
+          {% endif %}
+          
+          <h1>
+            {{ hero_title_part1 }}
+            {% if hero_highlight %}
+            <span>{{ hero_highlight }}</span>
+            {% endif %}
+          </h1>
+          
+          <p>{{ hero_description }}</p>
+          
+          {% if hero_buttons %}
+          <div>
+            {% for button in hero_buttons %}
+            <a href="{{ button.url }}">{{ button.text }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          
+          {% if hero_cards %}
+          <div>
+            {% for card in hero_cards %}
+            <a href="{{ card.url }}">
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.description }}</p>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% if cta_banner %}
+    <section>
+      <div>
+        <a href="{{ cta_banner.url }}">{{ cta_banner.text }}</a>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if company_section %}
+    <section>
+      <div>
+        <div>
+          <div>
+            <h2>{{ company_section.title }}</h2>
+            {% for paragraph in company_section.paragraphs %}
+            <p>{{ paragraph | safe }}</p>
+            {% endfor %}
+            
+            {% if company_section.buttons %}
+            <div>
+              {% for button in company_section.buttons %}
+              <a href="{{ button.url }}">{{ button.text }}</a>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+          
+          {% if company_section.media %}
+          <div>
+            <div>
+              {% if company_section.media.type == 'video' %}
+              <iframe width="560" height="315" src="{{ company_section.media.url }}" frameborder="0" allowfullscreen></iframe>
+              {% elif company_section.media.type == 'image' %}
+              <img src="{{ company_section.media.url }}" alt="{{ company_section.media.alt }}" width="560" height="315">
+              {% endif %}
+              
+              {% if company_section.media.caption %}
+              <div>
+                <h3>{{ company_section.media.caption.title }}</h3>
+                <p>{{ company_section.media.caption.description }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if features_section %}
+    <section>
+      <div>
+        <div>
+          <h2>{{ features_section.title }}</h2>
+          <p>{{ features_section.description }}</p>
+        </div>
+        
+        <div>
+          {% for feature in features_section.features %}
+          <div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        
+        {% if features_section.stats %}
+        <div>
+          <div>
+            {% for stat in features_section.stats %}
+            <div>
+              <div>{{ stat.number }}</div>
+              <div>{{ stat.label }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if locations_section %}
+    <section>
+      <div>
+        <div>
+          <h2>{{ locations_section.title }}</h2>
+          <p>{{ locations_section.description }}</p>
+        </div>
+        
+        <div>
+          {% for location in locations_section.locations %}
+          <a href="{{ location.url }}">
+            <h3>{{ location.name }}</h3>
+            <div>
+              <span>{{ location.link_text }}</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if testimonials_section %}
+    <section>
+      <div>
+        <div>
+          <h2>{{ testimonials_section.title }}</h2>
+          <p>{{ testimonials_section.description }}</p>
+        </div>
+        
+        <div>
+          {% for testimonial in testimonials_section.testimonials %}
+          <div>
+            <div>
+              {% for i in range(testimonial.rating) %}★{% endfor %}
+            </div>
+            <p>{{ testimonial.text }}</p>
+            <div>
+              <div>{{ testimonial.author.initials }}</div>
+              <div>
+                <div>{{ testimonial.author.name }}</div>
+                <div>{{ testimonial.author.location }}</div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <footer>
+      <div>
+        <div>
+          <div>
+            <h3>{{ site_name }}</h3>
+            <p>{{ site_tagline }}</p>
+            <p>{{ footer_description }}</p>
+            
+            {% if footer_contact %}
+            <div>
+              {% for contact in footer_contact %}
+              <p>
+                {% if contact.type == 'link' %}
+                <a href="{{ contact.url }}">{{ contact.text }}</a>
+                {% else %}
+                {{ contact.text }}
+                {% endif %}
+              </p>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+
+          {% if footer_menus %}
+          {% for menu in footer_menus %}
+          <div>
+            <h4>{{ menu.title }}</h4>
+            <ul>
+              {% for item in menu.items %}
+              <li><a href="{{ item.url }}">{{ item.text }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+          {% endif %}
+
+          {% if footer_form %}
+          <div>
+            <h4>{{ footer_form.title }}</h4>
+            <form action="{{ footer_form.action }}" method="POST">
+              {% for field in footer_form.fields %}
+              {% if field.type == 'textarea' %}
+              <textarea name="{{ field.name }}" placeholder="{{ field.placeholder }}" rows="3"></textarea>
+              {% else %}
+              <input type="{{ field.type }}" name="{{ field.name }}" placeholder="{{ field.placeholder }}">
+              {% endif %}
+              {% endfor %}
+              <button type="submit">{{ footer_form.submit_text }}</button>
+            </form>
+          </div>
+          {% endif %}
+        </div>
+
+        <div>
+          <p>&copy; {{ current_year }} {{ site_name }}. {{ copyright_text }}</p>
+          {% if footer_links %}
+          {% for link in footer_links %}
+          <a href="{{ link.url }}">{{ link.text }}</a>
+          {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // JavaScript minimal si nécessaire
+      console.log('Page loaded');
+    </script>
+  </body>
+</html>
